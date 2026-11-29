@@ -7,6 +7,7 @@ import { useState } from 'react';
 import { AboutSection } from './components/AboutSection';
 import { DancerDetailPage } from './components/DancerDetailPage';
 import { Footer } from './components/Footer';
+import { HappyClientsSection } from './components/HappyClientsSection';
 import { HeroSection } from './components/HeroSection';
 import { HomeOverview } from './components/HomeOverview';
 import { InquiryModal } from './components/InquiryModal';
@@ -70,17 +71,23 @@ export default function App() {
 
       <main className="flex-1">
         {activePage === 'home' && (
-          <HeroSection
-            onOurServicesClick={() => navigateTo('services')}
-            onOpenBooking={openBookingForm}
-          />
+          <>
+            <HeroSection
+              onOurServicesClick={() => navigateTo('services')}
+              onOpenBooking={openBookingForm}
+            />
+            <HappyClientsSection />
+          </>
         )}
 
         {activePage === 'about' && (
-          <AboutSection
-            onServicesClick={() => navigateTo('services')}
-            onBookCooperation={() => openBookingForm('Corporate & Government Cooperation')}
-          />
+          <>
+            <AboutSection
+              onServicesClick={() => navigateTo('services')}
+              onBookCooperation={() => openBookingForm('Corporate & Government Cooperation')}
+            />
+            <HappyClientsSection />
+          </>
         )}
 
         {activePage === 'services' && (

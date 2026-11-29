@@ -20,8 +20,33 @@
   }
 }
 
+@keyframes client-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-client-marquee {
+  display: flex;
+  width: max-content;
+  animation: client-marquee 28s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrapper:hover .animate-client-marquee {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+
+  .animate-client-marquee {
+    animation: none;
+  }
 }
+
