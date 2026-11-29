@@ -217,7 +217,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       >
         {/* Instagram */}
         <a
-          href="https://www.instagram.com/"
+          href="https://www.instagram.com/sevenpro_dancer.bali/"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Sevenpro Entertainment on Instagram"
@@ -232,7 +232,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
         {/* TikTok */}
         <a
-          href="https://www.tiktok.com/"
+          href="https://www.tiktok.com/@sevenpro.entertainment"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Sevenpro Entertainment on TikTok"
@@ -245,7 +245,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
         {/* YouTube */}
         <a
-          href="https://www.youtube.com/"
+          href="https://www.youtube.com/@sevenproentertainmentofficial"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Sevenpro Entertainment on YouTube"
@@ -258,7 +258,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
         {/* Facebook */}
         <a
-          href="https://www.facebook.com/"
+          href="https://www.facebook.com/sevenpro.ent/"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Sevenpro Entertainment on Facebook"
