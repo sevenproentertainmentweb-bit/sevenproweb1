@@ -2,9 +2,9 @@ import React, { useState } from 'react';
 import { Building2 } from 'lucide-react';
 import { ALL_HAPPY_CLIENT_LOGOS, type HappyClientLogo } from '../data/happyClients';
 
-const ROW_ONE_LOGOS = ALL_HAPPY_CLIENT_LOGOS.slice(0, 14);
-const ROW_TWO_LOGOS = ALL_HAPPY_CLIENT_LOGOS.slice(14, 27);
-const ROW_THREE_LOGOS = ALL_HAPPY_CLIENT_LOGOS.slice(27);
+const ROW_ONE_LOGOS = ALL_HAPPY_CLIENT_LOGOS.slice(0, 15);
+const ROW_TWO_LOGOS = ALL_HAPPY_CLIENT_LOGOS.slice(15, 29);
+const ROW_THREE_LOGOS = ALL_HAPPY_CLIENT_LOGOS.slice(29);
 
 interface MarqueeRowProps {
   logos: HappyClientLogo[];

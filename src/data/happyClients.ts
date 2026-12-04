@@ -257,6 +257,24 @@ export const EVENT_CLIENT_LOGOS: HappyClientLogo[] = [
     src: 'https://res.cloudinary.com/y1nkin5g/image/upload/v1796379108/01cc6471-c67c-4171-b2e4-1cc44e10a5d7.png',
     alt: 'Sevenpro Entertainment Event Client 25',
   },
+  {
+    id: 'event-26',
+    partnershipType: 'event',
+    src: 'https://res.cloudinary.com/y1nkin5g/image/upload/v1796401206/947fd239-8132-4e79-9aa6-4e9b9fdd96f0.png',
+    alt: 'Sevenpro Entertainment Event Client 26',
+  },
+  {
+    id: 'event-27',
+    partnershipType: 'event',
+    src: 'https://res.cloudinary.com/y1nkin5g/image/upload/v1796401248/f63d946f-2a9b-43b1-88bd-0444c0deb46a.png',
+    alt: 'Sevenpro Entertainment Event Client 27',
+  },
+  {
+    id: 'event-28',
+    partnershipType: 'event',
+    src: '/assets/aistudio/nuanu_logo_6c4d03dd.jfif',
+    alt: 'Nuanu Creative City Bali — Sevenpro Entertainment Client Partner',
+  },
 ];
 
 export const ALL_HAPPY_CLIENT_LOGOS: HappyClientLogo[] = [
