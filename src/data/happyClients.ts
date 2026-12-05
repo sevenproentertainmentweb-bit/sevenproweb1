@@ -275,6 +275,12 @@ export const EVENT_CLIENT_LOGOS: HappyClientLogo[] = [
     src: '/assets/aistudio/nuanu_logo_6c4d03dd.jfif',
     alt: 'Nuanu Creative City Bali — Sevenpro Entertainment Client Partner',
   },
+  {
+    id: 'event-29',
+    partnershipType: 'event',
+    src: '/assets/aistudio/mallbaligaleria_955f1156.png',
+    alt: 'Mal Bali Galeria — Sevenpro Entertainment Client Partner',
+  },
 ];
 
 export const ALL_HAPPY_CLIENT_LOGOS: HappyClientLogo[] = [

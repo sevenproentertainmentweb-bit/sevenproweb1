@@ -51,6 +51,12 @@ export const PORTFOLIO_CATEGORIES: PortfolioCategory[] = [
         title: 'Baleganjur',
         description:
           'Ansambel perkusi tradisional Bali berenergi tinggi dengan gong, ceng-ceng, dan kendang untuk prosesi penyambutan tamu VIP maupun pembukaan acara megah.',
+        images: [
+          {
+            src: '/assets/aistudio/baleganjur1_53231b40.jpeg',
+            alt: 'Baleganjur — Penampilan ansambel perkusi tradisional Bali oleh Sevenpro Entertainment',
+          },
+        ],
       },
       {
         id: 'hand-pan',
