@@ -1,8 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, Image as ImageIcon, User } from 'lucide-react';
-
-const ABOUT_PORTRAIT_URL =
-  'https://res.cloudinary.com/ypvr42cl/image/upload/v1795352118/e6ca4e9b-d844-4b4b-9d4c-7ead0d217660.png';
+import { ArrowUpRight, User } from 'lucide-react';
 
 interface TeamMember {
   name: string;
@@ -65,7 +62,6 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
   onServicesClick,
   onBookCooperation,
 }) => {
-  const [imageError, setImageError] = useState(false);
   const [failedTeamImages, setFailedTeamImages] = useState<Record<string, boolean>>({});
 
   return (
@@ -75,131 +71,94 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
       className="bg-[#070709] border-t border-white/10 py-20 md:py-28"
     >
       <div className="mx-auto max-w-[1440px] px-6 sm:px-10 md:px-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
-          {/* Left Column: Agency Story & Credentials */}
-          <div className="lg:col-span-7 flex flex-col justify-between">
-            <div>
-              <p className="text-xs font-medium tracking-[0.2em] text-[#D4AF37] uppercase mb-3">
-                About Us
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          {/* Left Column: Agency Story */}
+          <div className="lg:col-span-7">
+            <p className="text-xs font-medium tracking-[0.2em] text-[#D4AF37] uppercase mb-3">
+              About Us
+            </p>
+            <h2 className="font-display text-3xl sm:text-4xl md:text-[42px] font-semibold leading-[1.15] tracking-tight text-white [text-wrap:balance]">
+              Stage Craft, Talent & Event Production Since 2013
+            </h2>
+
+            <div className="mt-7 space-y-5 text-[15px] sm:text-base leading-[1.75] text-white/80 max-w-[64ch]">
+              <p>
+                Sevenpro Entertainment is a company operating in the entertainment
+                services sector. Some of the service products that we sell include
+                dance products, bands, costumes, and other live entertainment show
+                products crafted to fill your special event.
               </p>
-              <h2 className="font-display text-3xl sm:text-4xl md:text-[42px] font-semibold leading-[1.15] tracking-tight text-white [text-wrap:balance]">
-                Stage Craft, Talent & Event Production Since 2013
-              </h2>
-
-              <div className="mt-7 space-y-5 text-[15px] sm:text-base leading-[1.75] text-white/80 max-w-[64ch]">
-                <p>
-                  Sevenpro Entertainment is a company operating in the entertainment
-                  services sector. Some of the service products that we sell include
-                  dance products, bands, costumes, and other live entertainment show
-                  products crafted to fill your special event.
-                </p>
-                <p>
-                  Our company offers cooperation with various national companies and
-                  government agencies based on our area of expertise, delivering
-                  disciplined stage direction, curated talent, and dependable event
-                  execution across Bali and Indonesia.
-                </p>
-              </div>
-            </div>
-
-            {/* Structured Agency Facts (Hairline Dividers, Zero Pills) */}
-            <div className="mt-10 pt-8 border-t border-white/10">
-              <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
-                <div>
-                  <dt className="text-xs font-medium tracking-[0.14em] text-white/50 uppercase">
-                    Established
-                  </dt>
-                  <dd className="mt-1.5 font-display tabular-nums text-lg font-medium text-white">
-                    2013
-                  </dd>
-                </div>
-
-                <div>
-                  <dt className="text-xs font-medium tracking-[0.14em] text-white/50 uppercase">
-                    Founder
-                  </dt>
-                  <dd className="mt-1.5 font-display text-lg font-medium text-white">
-                    Ni Nyoman Komala Sari
-                  </dd>
-                </div>
-
-                <div className="sm:col-span-2">
-                  <dt className="text-xs font-medium tracking-[0.14em] text-white/50 uppercase">
-                    Offerings & Cooperation
-                  </dt>
-                  <dd className="mt-1.5 text-sm text-white/85">
-                    Dance Products · Bands · Costumes · National Companies · Government Agencies
-                  </dd>
-                </div>
-
-                <div className="sm:col-span-2">
-                  <dt className="text-xs font-medium tracking-[0.14em] text-white/50 uppercase">
-                    Studio Location
-                  </dt>
-                  <dd className="mt-1.5 text-sm leading-relaxed text-white/85">
-                    Jalan Kuwum 2 Gang Kartika No. 26, Kerobokan, North Kuta, Badung, Bali
-                  </dd>
-                </div>
-              </dl>
-
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <button
-                  type="button"
-                  onClick={onBookCooperation}
-                  className="inline-flex items-center gap-2 bg-[#D4AF37] hover:bg-[#E5C158] px-6 py-3 text-sm font-semibold text-black transition-colors duration-200 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
-                >
-                  <span>Discuss Cooperation</span>
-                  <ArrowUpRight className="h-4 w-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={onServicesClick}
-                  className="inline-flex items-center gap-2 border border-white/20 hover:border-[#D4AF37]/60 bg-transparent px-6 py-3 text-sm font-medium text-white transition-colors duration-200 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
-                >
-                  <span>Explore Services</span>
-                </button>
-              </div>
+              <p>
+                Our company offers cooperation with various national companies and
+                government agencies based on our area of expertise, delivering
+                disciplined stage direction, curated talent, and dependable event
+                execution across Bali and Indonesia.
+              </p>
             </div>
           </div>
 
-          {/* Right Column: Large Vertical Feature Image Slot */}
-          <div className="lg:col-span-5 flex">
-            <div className="relative w-full min-h-[480px] sm:min-h-[560px] lg:min-h-[640px] aspect-[3/4] overflow-hidden border border-white/15 bg-[#0B0B0D]">
-              {!imageError ? (
-                <img
-                  src={ABOUT_PORTRAIT_URL}
-                  alt="Sevenpro Entertainment vertical performance showcase in Bali"
-                  referrerPolicy="no-referrer"
-                  onError={() => setImageError(true)}
-                  className="h-full w-full object-cover object-center"
-                />
-              ) : (
-                <div className="flex h-full w-full flex-col items-center justify-center bg-[radial-gradient(circle_at_top,_rgba(212,175,55,0.12),_rgba(11,11,13,0.98)_75%)] p-8 text-center">
-                  <ImageIcon className="h-10 w-10 text-[#D4AF37]/60 mb-3" />
-                  <p className="font-display text-base font-medium text-white/80">
-                    Sevenpro Entertainment
-                  </p>
-                  <p className="mt-1 text-xs text-white/50">
-                    Kerobokan · North Kuta · Badung, Bali
-                  </p>
-                </div>
-              )}
-
-              {/* Subtle Bottom Gradient & Quiet Caption */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/80 via-black/30 to-transparent"
-              />
-              <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between text-xs text-white/75">
-                <span>Sevenpro Entertainment · Bali</span>
-                <span className="font-mono tabular-nums text-[#E5C158]">Est. 2013</span>
+          {/* Right Column: Structured Agency Facts & CTAs (Hairline Dividers, Zero Pills) */}
+          <div className="lg:col-span-5 pt-8 lg:pt-0 border-t lg:border-t-0 lg:border-l border-white/10 lg:pl-12">
+            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
+              <div>
+                <dt className="text-xs font-medium tracking-[0.14em] text-white/50 uppercase">
+                  Established
+                </dt>
+                <dd className="mt-1.5 font-display tabular-nums text-lg font-medium text-white">
+                  2013
+                </dd>
               </div>
+
+              <div>
+                <dt className="text-xs font-medium tracking-[0.14em] text-white/50 uppercase">
+                  Founder
+                </dt>
+                <dd className="mt-1.5 font-display text-lg font-medium text-white">
+                  Ni Nyoman Komala Sari
+                </dd>
+              </div>
+
+              <div className="sm:col-span-2">
+                <dt className="text-xs font-medium tracking-[0.14em] text-white/50 uppercase">
+                  Offerings & Cooperation
+                </dt>
+                <dd className="mt-1.5 text-sm text-white/85">
+                  Dance Products · Bands · Costumes · National Companies · Government Agencies
+                </dd>
+              </div>
+
+              <div className="sm:col-span-2">
+                <dt className="text-xs font-medium tracking-[0.14em] text-white/50 uppercase">
+                  Studio Location
+                </dt>
+                <dd className="mt-1.5 text-sm leading-relaxed text-white/85">
+                  Jalan Kuwum 2 Gang Kartika No. 26, Kerobokan, North Kuta, Badung, Bali
+                </dd>
+              </div>
+            </dl>
+
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <button
+                type="button"
+                onClick={onBookCooperation}
+                className="inline-flex items-center gap-2 bg-[#D4AF37] hover:bg-[#E5C158] px-6 py-3 text-sm font-semibold text-black transition-colors duration-200 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
+              >
+                <span>Discuss Cooperation</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={onServicesClick}
+                className="inline-flex items-center gap-2 border border-white/20 hover:border-[#D4AF37]/60 bg-transparent px-6 py-3 text-sm font-medium text-white transition-colors duration-200 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
+              >
+                <span>Explore Services</span>
+              </button>
             </div>
           </div>
         </div>
 
         {/* Team Subsection */}
-        <div className="mt-20 pt-16 border-t border-white/10">
+        <div className="mt-14 pt-12 border-t border-white/10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
               <p className="text-xs font-medium tracking-[0.2em] text-[#D4AF37] uppercase mb-2.5">
