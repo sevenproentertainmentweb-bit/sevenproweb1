@@ -16,8 +16,8 @@ async function startServer() {
   app.post('/api/booking', async (req, res) => {
     const result = await processBookingEmail(req.body, {
       RESEND_API_KEY: process.env.RESEND_API_KEY,
-      BOOKING_FROM_EMAIL: process.env.BOOKING_FROM_EMAIL,
-      BOOKING_TO_EMAIL: process.env.BOOKING_TO_EMAIL,
+      FROM_EMAIL: process.env.FROM_EMAIL,
+      TO_EMAIL: process.env.TO_EMAIL,
     });
 
     res.status(result.status).set('Cache-Control', 'no-store').json(result.body);

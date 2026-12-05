@@ -24,6 +24,7 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
 }) => {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
+  const [email, setEmail] = useState('');
   const [eventDate, setEventDate] = useState('');
   const [serviceType, setServiceType] = useState(initialService || SERVICE_OPTIONS[0]);
   const [notes, setNotes] = useState('');
@@ -54,9 +55,11 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
 
   const trimmedName = name.trim();
   const trimmedPhone = phone.trim();
+  const trimmedEmail = email.trim();
 
   const noteLines = [
     trimmedName ? `Nama / Instansi: ${trimmedName}` : '',
+    trimmedEmail ? `Email: ${trimmedEmail}` : '',
     trimmedPhone ? `No. Telepon / WA: ${trimmedPhone}` : '',
     eventDate ? `Tanggal Acara: ${eventDate}` : '',
     notes.trim() ? `Detail Acara: ${notes.trim()}` : '',
@@ -81,6 +84,11 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
       return;
     }
 
+    if (!trimmedEmail || !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(trimmedEmail)) {
+      setError('Mohon isi alamat email yang valid agar tim kami dapat membalas penawaran.');
+      return;
+    }
+
     setError('');
     setIsSubmitting(true);
 
@@ -94,6 +102,7 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
         body: JSON.stringify({
           name: trimmedName,
           phone: trimmedPhone,
+          email: trimmedEmail,
           serviceType,
           eventDate,
           notes: notes.trim(),
@@ -113,6 +122,7 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
   const resetAndClose = () => {
     setName('');
     setPhone('');
+    setEmail('');
     setEventDate('');
     setNotes('');
     setCompanyWebsite('');
@@ -164,6 +174,10 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
               <div className="flex justify-between gap-4">
                 <dt className="text-white/50">Nama / Instansi</dt>
                 <dd className="text-white font-medium text-right">{trimmedName}</dd>
+              </div>
+              <div className="flex justify-between gap-4">
+                <dt className="text-white/50">Email</dt>
+                <dd className="text-white text-right break-all">{trimmedEmail}</dd>
               </div>
               <div className="flex justify-between gap-4">
                 <dt className="text-white/50">No. Telepon</dt>
@@ -272,26 +286,18 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="wa-service" className="block text-xs font-medium text-white/80 mb-1.5">
-                    Layanan / Pertunjukan
+                  <label htmlFor="wa-email" className="block text-xs font-medium text-white/80 mb-1.5">
+                    Email <span className="text-[#D4AF37]">*</span>
                   </label>
-                  <select
-                    id="wa-service"
-                    value={serviceType}
-                    onChange={(e) => setServiceType(e.target.value)}
-                    className="w-full bg-[#050505] border border-white/15 focus:border-[#D4AF37] px-3.5 py-2.5 text-sm text-white focus:outline-none transition-colors"
-                  >
-                    {SERVICE_OPTIONS.map((opt) => (
-                      <option key={opt} value={opt} className="bg-[#0B0B0D]">
-                        {opt}
-                      </option>
-                    ))}
-                    {!SERVICE_OPTIONS.includes(serviceType) && (
-                      <option value={serviceType} className="bg-[#0B0B0D]">
-                        {serviceType}
-                      </option>
-                    )}
-                  </select>
+                  <input
+                    id="wa-email"
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="cth. event@perusahaan.com"
+                    className="w-full bg-[#050505] border border-white/15 focus:border-[#D4AF37] px-3.5 py-2.5 text-sm text-white placeholder:text-white/35 focus:outline-none transition-colors"
+                  />
                 </div>
 
                 <div>
@@ -306,6 +312,29 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
                     className="w-full bg-[#050505] border border-white/15 focus:border-[#D4AF37] px-3.5 py-2.5 text-sm text-white focus:outline-none transition-colors"
                   />
                 </div>
+              </div>
+
+              <div>
+                <label htmlFor="wa-service" className="block text-xs font-medium text-white/80 mb-1.5">
+                  Layanan / Pertunjukan
+                </label>
+                <select
+                  id="wa-service"
+                  value={serviceType}
+                  onChange={(e) => setServiceType(e.target.value)}
+                  className="w-full bg-[#050505] border border-white/15 focus:border-[#D4AF37] px-3.5 py-2.5 text-sm text-white focus:outline-none transition-colors"
+                >
+                  {SERVICE_OPTIONS.map((opt) => (
+                    <option key={opt} value={opt} className="bg-[#0B0B0D]">
+                      {opt}
+                    </option>
+                  ))}
+                  {!SERVICE_OPTIONS.includes(serviceType) && (
+                    <option value={serviceType} className="bg-[#0B0B0D]">
+                      {serviceType}
+                    </option>
+                  )}
+                </select>
               </div>
 
               <div>

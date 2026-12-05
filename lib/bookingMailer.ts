@@ -1,7 +1,7 @@
 export interface BookingEnv {
   RESEND_API_KEY?: string;
-  BOOKING_FROM_EMAIL?: string;
-  BOOKING_TO_EMAIL?: string;
+  FROM_EMAIL?: string;
+  TO_EMAIL?: string;
 }
 
 export interface BookingResult {
@@ -14,7 +14,6 @@ export interface BookingResult {
   };
 }
 
-const DEFAULT_FROM_EMAIL = 'Sevenpro Entertainment <onboarding@resend.dev>';
 const RESEND_API_URL = 'https://api.resend.com/emails';
 
 function escapeHtml(value: string): string {
@@ -33,6 +32,12 @@ function sanitizeHeaderText(value: string): string {
 function normalizeString(value: unknown, maxLength: number): string {
   if (typeof value !== 'string') return '';
   return value.trim().slice(0, maxLength);
+}
+
+function isValidEmail(value: string): boolean {
+  if (!value || value.length > 254) return false;
+  if (/[\r\n\s<>]/.test(value)) return false;
+  return /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(value);
 }
 
 function normalizeWhatsAppDigits(phone: string): string {
@@ -80,30 +85,31 @@ export async function processBookingEmail(
 
   const name = normalizeString(data.name, 120);
   const phone = normalizeString(data.phone, 40);
+  const email = normalizeString(data.email, 254);
   const serviceType = normalizeString(data.serviceType, 120) || 'Konsultasi & Booking Event';
   const eventDate = normalizeString(data.eventDate, 30);
   const notes = normalizeString(data.notes, 2000);
 
   const phoneDigits = phone.replace(/\D/g, '');
-  if (!name || phoneDigits.length < 8) {
+  if (!name || phoneDigits.length < 8 || !isValidEmail(email)) {
     return {
       status: 400,
       body: {
         ok: false,
-        message: 'Nama dan nomor telepon/WhatsApp yang valid wajib diisi.',
+        message: 'Nama, email yang valid, dan nomor telepon/WhatsApp wajib diisi.',
       },
     };
   }
 
   const apiKey = env.RESEND_API_KEY?.trim();
-  const toRaw = env.BOOKING_TO_EMAIL?.trim() || '';
+  const fromEmail = env.FROM_EMAIL?.trim();
+  const toRaw = env.TO_EMAIL?.trim() || '';
   const toRecipients = toRaw
     .split(',')
-    .map((email) => email.trim())
+    .map((recipient) => recipient.trim())
     .filter(Boolean);
-  const fromEmail = env.BOOKING_FROM_EMAIL?.trim() || DEFAULT_FROM_EMAIL;
 
-  if (!apiKey || toRecipients.length === 0) {
+  if (!apiKey || !fromEmail || toRecipients.length === 0) {
     return {
       status: 503,
       body: {
@@ -122,6 +128,7 @@ export async function processBookingEmail(
 
   const safeName = escapeHtml(name);
   const safePhone = escapeHtml(phone);
+  const safeEmail = escapeHtml(email);
   const safeService = escapeHtml(serviceType);
   const safeDate = escapeHtml(eventDate || 'Belum ditentukan');
   const safeNotes = escapeHtml(notes || 'Tidak ada catatan tambahan.').replace(/\n/g, '<br />');
@@ -137,13 +144,17 @@ export async function processBookingEmail(
           Permintaan Booking Baru
         </h1>
         <p style="margin: 0 0 20px; font-size: 14px; line-height: 1.6; color: #b3b3b3;">
-          Calon klien baru saja mengisi Form Booking WhatsApp di website Sevenpro Entertainment.
+          Calon klien baru saja mengisi Form Booking di website Sevenpro Entertainment.
         </p>
 
         <table style="width: 100%; border-collapse: collapse; border: 1px solid #262626; background-color: #050505; margin-bottom: 22px;">
           <tr>
             <td style="padding: 12px 14px; font-size: 13px; color: #8c8c8c; border-bottom: 1px solid #1f1f1f; width: 38%;">Nama / Instansi</td>
             <td style="padding: 12px 14px; font-size: 14px; color: #ffffff; font-weight: 600; border-bottom: 1px solid #1f1f1f;">${safeName}</td>
+          </tr>
+          <tr>
+            <td style="padding: 12px 14px; font-size: 13px; color: #8c8c8c; border-bottom: 1px solid #1f1f1f;">Email Klien</td>
+            <td style="padding: 12px 14px; font-size: 14px; color: #ffffff; border-bottom: 1px solid #1f1f1f;">${safeEmail}</td>
           </tr>
           <tr>
             <td style="padding: 12px 14px; font-size: 13px; color: #8c8c8c; border-bottom: 1px solid #1f1f1f;">No. Telepon / WA</td>
@@ -184,6 +195,7 @@ export async function processBookingEmail(
     'Permintaan Booking Baru - Sevenpro Entertainment',
     '',
     `Nama / Instansi : ${name}`,
+    `Email Klien     : ${email}`,
     `No. Telepon / WA: ${phone}`,
     `Layanan         : ${serviceType}`,
     `Tanggal Acara   : ${eventDate || 'Belum ditentukan'}`,
@@ -207,6 +219,7 @@ export async function processBookingEmail(
       body: JSON.stringify({
         from: fromEmail,
         to: toRecipients,
+        reply_to: email,
         subject,
         html,
         text,
