@@ -51,6 +51,13 @@ const TEAM_MEMBERS: TeamMember[] = [
     image:
       'https://res.cloudinary.com/ypvr42cl/image/upload/v1795353116/d8e0e1af-6877-495c-8d97-8f5290e8b07f.png',
   },
+  {
+    name: 'Nana',
+    role: 'Team Creative',
+    description: 'Creative Team of Sevenpro Entertainment',
+    image:
+      'https://res.cloudinary.com/y1nkin5g/image/upload/v1796529906/0c3b23ba-a3cc-4652-8010-09e291739492.png',
+  },
 ];
 
 interface AboutSectionProps {

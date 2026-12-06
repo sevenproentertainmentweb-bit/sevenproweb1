@@ -7,6 +7,7 @@ import { useState } from 'react';
 import { AboutSection } from './components/AboutSection';
 import { DancerDetailPage } from './components/DancerDetailPage';
 import { Footer } from './components/Footer';
+import { GoogleReviewsSection } from './components/GoogleReviewsSection';
 import { HappyClientsSection } from './components/HappyClientsSection';
 import { HeroSection } from './components/HeroSection';
 import { HomeOverview } from './components/HomeOverview';
@@ -77,6 +78,7 @@ export default function App() {
               onOpenBooking={openBookingForm}
             />
             <HappyClientsSection />
+            <GoogleReviewsSection />
           </>
         )}
 
@@ -87,6 +89,7 @@ export default function App() {
               onBookCooperation={() => openBookingForm('Corporate & Government Cooperation')}
             />
             <HappyClientsSection />
+            <GoogleReviewsSection />
           </>
         )}
 
@@ -105,7 +108,10 @@ export default function App() {
         )}
 
         {activePage === 'portofolio' && (
-          <PortfolioSection onBookProject={openBookingForm} />
+          <>
+            <PortfolioSection onBookProject={openBookingForm} />
+            <GoogleReviewsSection />
+          </>
         )}
       </main>
 
