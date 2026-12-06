@@ -6,6 +6,7 @@ interface TeamMember {
   role: string;
   description: string;
   image: string;
+  objectPosition?: string;
 }
 
 const TEAM_MEMBERS: TeamMember[] = [
@@ -57,6 +58,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     description: 'Creative Team of Sevenpro Entertainment',
     image:
       'https://res.cloudinary.com/y1nkin5g/image/upload/v1796529906/0c3b23ba-a3cc-4652-8010-09e291739492.png',
+    objectPosition: 'object-[50%_34%]',
   },
 ];
 
@@ -197,7 +199,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                         onError={() =>
                           setFailedTeamImages((prev) => ({ ...prev, [member.name]: true }))
                         }
-                        className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+                        className={`h-full w-full object-cover ${
+                          member.objectPosition || 'object-top'
+                        } transition-transform duration-300 group-hover:scale-[1.02]`}
                       />
                     ) : (
                       <div className="flex h-full w-full flex-col items-center justify-center bg-[radial-gradient(circle_at_top,_rgba(212,175,55,0.12),_rgba(11,11,13,0.98)_75%)] p-6 text-center">
